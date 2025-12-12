@@ -1,3 +1,7 @@
+# havel 0.1.2
+
+* Removed unnecessary LICENSE file
+
 # havel 0.1.1
 
 * Initial CRAN submission.
