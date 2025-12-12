@@ -3,7 +3,7 @@
 This is a resubmission. In this version I have:
 
 * removed the unneeded LICENSE file
-* removed the unneeded "| file LICENSE" party of the License: entry in DESCRIPTION
+* removed the unneeded "| file LICENSE" part of the License: entry in DESCRIPTION
 * removed a minor phrase from LICENSE.note referring to now-removed LICENSE 
 
 ## R CMD check results
