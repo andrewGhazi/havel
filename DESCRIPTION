@@ -6,7 +6,7 @@ Authors@R: c(
     person("Andrew", "Ghazi", role = c("aut", "cre", "cph"), 
            email = "andrew_ghazi@hms.harvard.edu"),
     person("David", "Schoch", email = "david@schochastics.net", role = c("cph"),
-           comment = "Author of adapted 'graphlayouts' code in src/stress.cpp")
+           comment = "Original author of 'graphlayouts' code adapted in src/stress.cpp")
     )
 Description: Plot an 'R' package's recursive dependency graph and tabulate the 
     number of unique downstream dependencies added by top-level dependencies. 
@@ -15,7 +15,7 @@ Description: Plot an 'R' package's recursive dependency graph and tabulate the
     them for removal if needed. Uses graph stress minimization adapted from 
     Schoch (2023) <doi:10.21105/joss.05238> and originally reported in Gansner 
     et al. (2004) <doi:10.1007/978-3-540-31843-9_25>.
-License: GPL (>= 3) | file LICENSE
+License: GPL (>= 3)
 Encoding: UTF-8
 LinkingTo: Rcpp
 RoxygenNote: 7.3.2
