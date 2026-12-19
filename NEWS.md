@@ -1,4 +1,4 @@
-# havel (development version)
+# havel 0.1.3
 
 # havel 0.1.2
 
