@@ -19,7 +19,7 @@ test_empty_plot = function() {
 
 test_nontrivial_plot = function() {
 
-  expect_silent(havel::plot_deps_graph('ggplot2@4.0.1',
+  expect_silent(havel::plot_deps_graph('ggplot2@4.0.5',
                                        pak_res = havel::pkg_deps_ex$ggplot2 ))
 
 }
