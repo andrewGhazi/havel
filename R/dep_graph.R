@@ -381,18 +381,35 @@ draw_pkg_graph = function(plot_df, evt, pkg, lwd,
   # properly if you do all one then the other. Also it makes arrows cross
   # over/under in the most pleasing way.
 
+  # Get the plot region to inches conversion so we can drop short arrows
+  plt_rg_lm = par("usr")
+  plt_ar_sz = par('pin') # w, h in inches
+
+  plt_dy = plt_rg_lm[3:4] |> diff()
+  plt_dx = plt_rg_lm[1:2] |> diff()
+
+  in_per_rg = c(plt_ar_sz[1] / plt_dx,
+                plt_ar_sz[2] / plt_dy)
+
   for (i in 1:nrow(plot_df)) {
 
-    arrow_i = arrow_df |> sbt(whichv(arrow_df$p1, plot_df$pkg[i]))
+    arrow_i = arrow_df |>
+      sbt(whichv(arrow_df$p1, plot_df$pkg[i])) |>
+      mtt(dx_in = abs(ax - p1x) * in_per_rg[1],
+          dy_in = abs(ay - p1y) * in_per_rg[2]) |>
+      mtt(len_in = sqrt(dx_in^2 + dy_in^2)) |>
+      sbt(len_in > 2e-3)
 
-    arrows(arrow_i$p1x,
-           arrow_i$p1y,
-           arrow_i$ax,
-           arrow_i$ay,
-           lwd = lwd,
-           col = "grey14",
-           length = .375*plot_df$h[1]*arw,
-           angle = 20)
+    if (fnrow(arrow_i) > 0) {
+      arrows(arrow_i$p1x,
+             arrow_i$p1y,
+             arrow_i$ax,
+             arrow_i$ay,
+             lwd = lwd,
+             col = "grey14",
+             length = .375*plot_df$h[1]*arw,
+             angle = 20)
+    }
 
     #TODO: make border optionally red if it's a direct dependency of the top-level one.
     rect(
