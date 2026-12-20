@@ -1,5 +1,7 @@
 # havel 0.1.3
 
+* Fix rare warning about length zero arrows
+
 # havel 0.1.2
 
 * Removed unnecessary LICENSE file
