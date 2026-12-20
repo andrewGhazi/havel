@@ -44,7 +44,7 @@ library(havel)
 plot_deps_graph("ggplot2")
 ```
 
-<img src="man/figures/README-example-1.png" width="100%" />
+<img src="man/figures/README-example-1.png" alt="" width="100%" />
 
 You can see that:
 
@@ -61,7 +61,7 @@ Another example: What if I wanted to remove `Rcpp` as a dependency of
 plot_deps_graph("andrewGhazi/havel") # looks it up on GitHub
 ```
 
-<img src="man/figures/README-ex2-1.png" width="100%" />
+<img src="man/figures/README-ex2-1.png" alt="" width="100%" />
 
 Well, looks like that would be difficult. Even if I removed the direct
 dependency, there would still be an indirect dependency on `Rcpp`
@@ -76,12 +76,12 @@ avoid dependence on `Rcpp`.
 uniq_pkg_deps("ggplot2")
 #>            p1 n_uniq                                   uniq_pkgs
 #>        <char>  <num>                                      <list>
-#>  1:    scales      6 viridisLite,labeling,R6,farver,RColorBrewer
-#>  2:       cli      1                                            
-#>  3: grDevices      1                                            
-#>  4:      grid      1                                            
-#>  5:    gtable      1                                            
-#>  6:   isoband      1                                            
+#>  1:    scales      6 labeling,RColorBrewer,farver,viridisLite,R6
+#>  2:   isoband      2                                       cpp11
+#>  3:       cli      1                                            
+#>  4: grDevices      1                                            
+#>  5:      grid      1                                            
+#>  6:    gtable      1                                            
 #>  7: lifecycle      1                                            
 #>  8:     rlang      1                                            
 #>  9:        S7      1                                            
@@ -103,12 +103,12 @@ uniq_pkg_deps("ggplot2", order = 2) |>
   head()
 #>           p1     p2 n_uniq                                            uniq_pkgs
 #>       <char> <char>  <num>                                               <list>
-#> 1:    scales  withr      8 viridisLite,labeling,graphics,R6,farver,RColorBrewer
-#> 2:       cli scales      7          viridisLite,labeling,R6,farver,RColorBrewer
-#> 3: grDevices scales      7          viridisLite,labeling,R6,farver,RColorBrewer
-#> 4:      grid scales      7          viridisLite,labeling,R6,farver,RColorBrewer
-#> 5:    gtable scales      7          viridisLite,labeling,R6,farver,RColorBrewer
-#> 6:   isoband scales      7          viridisLite,labeling,R6,farver,RColorBrewer
+#> 1:   isoband scales      8    cpp11,labeling,RColorBrewer,farver,viridisLite,R6
+#> 2:    scales  withr      8 graphics,labeling,RColorBrewer,farver,viridisLite,R6
+#> 3:       cli scales      7          labeling,RColorBrewer,farver,viridisLite,R6
+#> 4: grDevices scales      7          labeling,RColorBrewer,farver,viridisLite,R6
+#> 5:      grid scales      7          labeling,RColorBrewer,farver,viridisLite,R6
+#> 6:    gtable scales      7          labeling,RColorBrewer,farver,viridisLite,R6
 ```
 
 `scales` + `withr` introduce eight.
