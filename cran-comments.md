@@ -26,3 +26,7 @@ This email change is intended.
 * Certain flags to R CMD check may issue a NOTE flagging four words in the 
     Description field of DESCRIPTION as possibly misspelled: Gansner, Schoch, 
     et, and al. I double-checked and these are all spelled correctly. 
+
+## revdepcheck results
+
+There are currently no downstream dependencies for this package.
