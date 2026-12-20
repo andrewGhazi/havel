@@ -394,11 +394,17 @@ draw_pkg_graph = function(plot_df, evt, pkg, lwd,
   for (i in 1:nrow(plot_df)) {
 
     arrow_i = arrow_df |>
-      sbt(whichv(arrow_df$p1, plot_df$pkg[i])) |>
-      mtt(dx_in = abs(ax - p1x) * in_per_rg[1],
-          dy_in = abs(ay - p1y) * in_per_rg[2]) |>
-      mtt(len_in = sqrt(dx_in^2 + dy_in^2)) |>
-      sbt(len_in > 2e-3)
+      sbt(whichv(arrow_df$p1, plot_df$pkg[i]))
+
+    arrow_i = arrow_i |>
+      mtt(dx_in = abs(arrow_i$ax - arrow_i$p1x) * in_per_rg[1],
+          dy_in = abs(arrow_i$ay - arrow_i$p1y) * in_per_rg[2])
+
+    arrow_i = arrow_i |>
+      mtt(len_in = sqrt(arrow_i$dx_in^2 + arrow_i$dy_in^2))
+
+    arrow_i = arrow_i |>
+      sbt(arrow_i$len_in > 2e-3)
 
     if (fnrow(arrow_i) > 0) {
       arrows(arrow_i$p1x,
