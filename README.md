@@ -48,7 +48,7 @@ plot_deps_graph("ggplot2")
 
 You can see that:
 
-- `ggplot2` has 21 dependencies in total (direct and indirect).
+- `ggplot2` has 22 dependencies in total (direct and indirect).
 - On the right, the `scales` package contributes several dependencies
   that nothing else depends on. If the `ggplot2` developers were looking
   to lighten their package (not that they should), eliminating the
@@ -76,7 +76,7 @@ avoid dependence on `Rcpp`.
 uniq_pkg_deps("ggplot2")
 #>            p1 n_uniq                                   uniq_pkgs
 #>        <char>  <num>                                      <list>
-#>  1:    scales      6 viridisLite,RColorBrewer,labeling,farver,R6
+#>  1:    scales      6 viridisLite,farver,RColorBrewer,labeling,R6
 #>  2:   isoband      2                                       cpp11
 #>  3:       cli      1                                            
 #>  4: grDevices      1                                            
@@ -103,12 +103,12 @@ uniq_pkg_deps("ggplot2", order = 2) |>
   head()
 #>           p1     p2 n_uniq                                            uniq_pkgs
 #>       <char> <char>  <num>                                               <list>
-#> 1:   isoband scales      8    cpp11,viridisLite,RColorBrewer,labeling,farver,R6
-#> 2:    scales  withr      8 viridisLite,RColorBrewer,labeling,graphics,farver,R6
-#> 3:       cli scales      7          viridisLite,RColorBrewer,labeling,farver,R6
-#> 4: grDevices scales      7          viridisLite,RColorBrewer,labeling,farver,R6
-#> 5:      grid scales      7          viridisLite,RColorBrewer,labeling,farver,R6
-#> 6:    gtable scales      7          viridisLite,RColorBrewer,labeling,farver,R6
+#> 1:   isoband scales      8    cpp11,viridisLite,farver,RColorBrewer,labeling,R6
+#> 2:    scales  withr      8 viridisLite,farver,RColorBrewer,labeling,graphics,R6
+#> 3:       cli scales      7          viridisLite,farver,RColorBrewer,labeling,R6
+#> 4: grDevices scales      7          viridisLite,farver,RColorBrewer,labeling,R6
+#> 5:      grid scales      7          viridisLite,farver,RColorBrewer,labeling,R6
+#> 6:    gtable scales      7          viridisLite,farver,RColorBrewer,labeling,R6
 ```
 
 `scales` + `withr` introduce eight.
