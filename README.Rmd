@@ -23,19 +23,18 @@ The goal of havel is to vizualize and tabulate dependencies in R packages. This 
 
 ## Installation
 
+Install from CRAN like so:
+
+```{r eval=FALSE}
+install.packages("havel")
+```
+
 You can install the development version of havel from [GitHub](https://github.com/) with:
 
 ``` r
 # install.packages("pak")
 pak::pak("andrewGhazi/havel")
 ```
-
-Once available on CRAN, install like so:
-
-```{r eval=FALSE}
-install.packages("havel")
-```
-
 
 ## Example
 
